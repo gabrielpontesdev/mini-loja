@@ -19,15 +19,18 @@ produto = buscar(estoque, input_produto)
 if produto is None:
     print("Produto não encontrado")
 else:
-    input_quantidade = int(input("Digite a quantidade desejada: "))
+    try:
+        input_quantidade = int(input("Digite a quantidade desejada: "))
 
-    if input_quantidade <= 0:
+        if input_quantidade <= 0:
+            print("Quantidade inválida")
+        elif produto["quantidade"] < input_quantidade:
+            print("Estoque insuficiente")
+        else:
+            produto["quantidade"] -= input_quantidade
+            total_preco = produto["preco"] * input_quantidade
+
+            print(f"Compra aprovada: {input_quantidade}x {produto['produto'].title()} = R${total_preco:.2f}")
+            print(f"Estoque restante de {produto['produto'].title()}: {produto['quantidade']}")
+    except ValueError:
         print("Quantidade inválida")
-    elif produto["quantidade"] < input_quantidade:
-        print("Estoque insuficiente")
-    else:
-        produto["quantidade"] -= input_quantidade
-        total_preco = produto["preco"] * input_quantidade
-
-        print(f"Compra aprovada: {input_quantidade}x {produto['produto'].title()} = R${total_preco:.2f}")
-        print(f"Estoque restante de {produto['produto'].title()}: {produto['quantidade']}")
